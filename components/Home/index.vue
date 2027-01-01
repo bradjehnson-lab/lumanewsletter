@@ -117,7 +117,7 @@
                         Choose your country so we dial the right code (e.g. +1 for US/Canada).
                     </p>
                 </div>
-
+ 
                 <p v-if="errorMsg" class="text-red-400 text-[13px]">{{ errorMsg }}</p>
 
                 <button
