@@ -10,7 +10,6 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'vercel'
   },
-  ssr: false,
   routeRules: {
     '/api/**': { cache: false } 
   }
