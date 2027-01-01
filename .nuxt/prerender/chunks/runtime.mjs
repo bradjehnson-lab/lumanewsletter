@@ -68,7 +68,7 @@ const appConfig0 = defineAppConfig({
 
 const inlineAppConfig = {
   "nuxt": {
-    "buildId": "1aa30d62-1733-4e8b-a06a-6bdb604ecacb"
+    "buildId": "b1556c94-9179-4101-83a9-8a306a1ba625"
   }
 };
 

@@ -42,7 +42,7 @@ const cfg0 = defineAppConfig({
 });
 const inlineConfig = {
   "nuxt": {
-    "buildId": "1aa30d62-1733-4e8b-a06a-6bdb604ecacb"
+    "buildId": "b1556c94-9179-4101-83a9-8a306a1ba625"
   }
 };
 const __appConfig = /* @__PURE__ */ defuFn(cfg0, inlineConfig);
@@ -163,4 +163,4 @@ _sfc_main.setup = (props, ctx) => {
 const Icon = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-ca945699"]]);
 
 export { Icon as default };
-//# sourceMappingURL=Icon-FBTMgbxL.mjs.map
+//# sourceMappingURL=Icon-ClRGblzA.mjs.map
