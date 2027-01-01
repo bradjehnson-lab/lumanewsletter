@@ -5,7 +5,7 @@ import cfg0 from "/Users/icon/ico/lumanewsletter/app.config"
 
 declare const inlineConfig = {
   "nuxt": {
-    "buildId": "dev"
+    "buildId": "1aa30d62-1733-4e8b-a06a-6bdb604ecacb"
   }
 }
 type ResolvedAppConfig = Defu<typeof inlineConfig, [typeof cfg0]>
