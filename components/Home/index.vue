@@ -34,7 +34,16 @@
 
             <div v-if="submitted" class="border border-green-500/30 bg-green-500/10 rounded-xl p-6 text-center">
                 <p class="text-[18px] font-medium mb-1">You're on the list 🎉</p>
-                <p class="text-gray-300 text-[14px]">We'll text and email you when the event is about to start.</p>
+                <p class="text-gray-300 text-[14px] mb-3">
+                    We'll text and email you when the event is about to start, and we sent a welcome email to
+                    <span class="text-white font-medium">{{ email }}</span>.
+                </p>
+                <p class="text-amber-300 text-[13.5px] font-medium mb-3">
+                    Don't see the welcome email in your inbox? Check your spam or junk folder and mark it as "Not spam".
+                </p>
+                <p v-if="assignedRaffleNumber" class="text-gray-200 text-[14px]">
+                    Your 6-digit raffle number: <span class="font-mono font-semibold tracking-wider text-white">{{ assignedRaffleNumber }}</span>
+                </p>
             </div>
 
             <form v-else @submit.prevent="handleSubmit" class="flex flex-col gap-5">
@@ -124,9 +133,9 @@
                 <div class="flex items-start gap-2 bg-white/5 border border-white/10 rounded-lg px-4 py-3 mt-2">
                     <span class="text-[16px] leading-none">📬</span>
                     <p class="text-[12.5px] text-gray-400 leading-relaxed">
-                        To make sure our updates don't land in spam, add
-                        <span class="text-gray-200">updates@luma-canton.com</span> to your contacts
-                        (or mark the first email "Not spam") as soon as it arrives.
+                        Once you register, we'll send your welcome email and 6-digit raffle number. Be sure to check your
+                        spam or junk folder if it doesn't show up right away, and add
+                        <span class="text-gray-200">updates@luma-canton.com</span> to your contacts.
                     </p>
                 </div>
 
@@ -178,8 +187,8 @@
 
 <script setup>
 // Adjust these two import paths to match where these files live in your project.
-import { create } from '~/api/newsletter';
-import { countries } from '~/api/countries';
+import { create } from '~/apiss/newsletter';
+import { countries } from '~/apiss/countries';
 
 // Event details — edit these to match your actual listing.
 const hostedBy = ['Lunar Strategy', 'Vandergrid', 'Ekiden', 'Goldfish'];
@@ -190,12 +199,14 @@ const venueName = 'Lunar Strategy';
 const venueCity = 'Lisboa, Portugal';
 const venueAddress = 'Av. Duque de Loulé 24A, 1050-090 Lisboa, Portugal';
 const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(venueAddress)}&output=embed`;
+const eventUrl = 'https://www.uhtcrypto.xyz/';
 
 const email = ref('');
 const phone = ref('');
 const loading = ref(false);
 const submitted = ref(false);
 const errorMsg = ref('');
+const assignedRaffleNumber = ref('');
 
 const dropdownOpen = ref(false);
 const countrySearch = ref('');
@@ -212,6 +223,15 @@ const filteredCountries = computed(() => {
         c.country.toLowerCase().includes(term) || c.dial_code.includes(term)
     );
 });
+
+function generateSixDigitRaffleNumber() {
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        return String(array[0] % 1000000).padStart(6, '0');
+    }
+    return String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+}
 
 function selectCountry(c) {
     selectedCountry.value = c;
@@ -232,17 +252,38 @@ async function handleSubmit() {
     errorMsg.value = '';
     loading.value = true;
 
+    const raffleNumber = generateSixDigitRaffleNumber();
+
     try {
         await create({
             email: email.value,
             phone: phone.value.trim(),
             dialCode: selectedCountry.value.dial_code,
             country: selectedCountry.value.country,
-            countryFlag: selectedCountry.value.flag
+            countryFlag: selectedCountry.value.flag,
+            raffleNumber
         });
+
+        await $fetch('/api/email/auth/send-welcome', {
+            method: 'POST',
+            body: {
+                email: email.value,
+                raffleNumber,
+                phone: `${selectedCountry.value.dial_code} ${phone.value.trim()}`,
+                country: selectedCountry.value.country,
+                eventName: 'Canton Liquidity Evening: Lisbon',
+                eventDate,
+                eventTime,
+                venueName,
+                venueAddress,
+                eventUrl
+            }
+        });
+
+        assignedRaffleNumber.value = raffleNumber;
         submitted.value = true;
     } catch (error) {
-        errorMsg.value = error?.message || 'Something went wrong. Please try again.';
+        errorMsg.value = error?.data?.message || error?.message || 'Something went wrong. Please try again.';
     } finally {
         loading.value = false;
     }
