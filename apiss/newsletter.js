@@ -6,7 +6,7 @@ const COLLECTION = 'luma_newsletter';
 
 async function getEmail(id) {
     return new Promise(async (resolve, reject) => {
-        try {
+        try { 
             const docRef = doc(db, COLLECTION, id);
             const querySnapshot = await getDoc(docRef);
             resolve(querySnapshot.data());

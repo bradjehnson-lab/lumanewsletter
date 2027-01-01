@@ -14,8 +14,8 @@ body::-webkit-scrollbar {
 /* Track */
 body::-webkit-scrollbar-track {
   background: rgba(102, 119, 155, 0.048);
-}
-
+} 
+ 
 /* Handle */
 body::-webkit-scrollbar-thumb {
   background: #d7e0ff;

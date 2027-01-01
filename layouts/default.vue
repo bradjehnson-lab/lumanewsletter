@@ -17,5 +17,5 @@ useHead({
       content: 'Get kick-off alerts, live evening updates, and your 6-digit raffle number for Canton Liquidity Evening: Lisbon at Lunar Strategy.'
     }
   ]
-});
+}); 
 </script>
