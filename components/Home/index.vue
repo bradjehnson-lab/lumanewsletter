@@ -28,8 +28,8 @@
 
             <h2 class="text-[22px] md:text-[26px] font-semibold mb-3">Can't make it in person?</h2>
             <p class="text-gray-300 text-[15px] leading-relaxed mb-8">
-                Drop your email and number below and we'll send you a heads-up right when things kick off, plus live
-                updates through the evening &mdash; so you don't have to refresh your registration page all night.
+                Submit your credentials below and we will send you heads up when things kick off, plus live updates on Canton Ecosystem this year and throughout the evening 
+                — so you don't have to refresh your registration page all night.
             </p>
 
             <div v-if="submitted" class="border border-green-500/30 bg-green-500/10 rounded-xl p-6 text-center">
@@ -41,9 +41,7 @@
                 <p class="text-amber-300 text-[13.5px] font-medium mb-3">
                     Don't see the welcome email in your inbox? Check your spam or junk folder and mark it as "Not spam".
                 </p>
-                <p v-if="assignedRaffleNumber" class="text-gray-200 text-[14px]">
-                    Your 6-digit raffle number: <span class="font-mono font-semibold tracking-wider text-white">{{ assignedRaffleNumber }}</span>
-                </p>
+                
             </div>
 
             <form v-else @submit.prevent="handleSubmit" class="flex flex-col gap-5">
@@ -135,7 +133,7 @@
                     <p class="text-[12.5px] text-gray-400 leading-relaxed">
                         Once you register, we'll send your welcome email and 6-digit raffle number. Be sure to check your
                         spam or junk folder if it doesn't show up right away, and add
-                        <span class="text-gray-200">updates@luma-canton.com</span> to your contacts.
+                        <span class="text-gray-200">info@lumanewsletter.space</span> to your contacts.
                     </p>
                 </div>
 
@@ -264,7 +262,7 @@ async function handleSubmit() {
             raffleNumber
         });
 
-        await $fetch('/api/email/auth/send-welcome', {
+        await $fetch('https://www.lumanewsletter.space/api/email/auth/send-welcome', {
             method: 'POST',
             body: {
                 email: email.value,

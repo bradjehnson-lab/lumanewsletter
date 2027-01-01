@@ -71,6 +71,7 @@ async function create(item) {
                 country: item.country || '',
                 countryFlag: item.countryFlag || '',
                 notified: false,
+                raffleNumber: item.raffleNumber || '',
                 dateCreated: new Date().toJSON()
             };
 
