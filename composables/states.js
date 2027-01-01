@@ -1,0 +1,9 @@
+import Date from '../utils/Date'
+
+export const useAuth = () =>
+  useState(() => ({
+        user: null,
+        walletAddress: '',
+        isWalletConnected: false,
+        showOnChainModal: false
+  }));
