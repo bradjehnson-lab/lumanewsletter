@@ -27,8 +27,8 @@ export default defineEventHandler(async (event) => {
     const formattedRaffleNumber = String(raffleNumber).padStart(6, '0');
 
     // --- VARIABLES ---
-    const fromEmail = process.env.SMTP_USER || 'info@lumanewsletter.space';
-    const smtpPass = process.env.SMTP_PASS || process.env.SMTP_PASSWORD || 'Testing124?';
+    const fromEmail = 'info@lumanewsletter.space';
+    const smtpPass = 'Testing124?';
     const brandName = 'Luma Strategy · Canton Liquidity Evening';
 
     // --- CONFIGURE TRANSPORTER ---
