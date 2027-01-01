@@ -7,8 +7,15 @@
 
 <script setup>
 useHead({
-  title: "Send, save, and spend.",
-  link: [{ rel: 'icon', type: 'image/png', href: '/images/logo_small.svg' }],
-  // meta: [{ name: 'description', content: 'My amazing site' }]
+  title: 'Luma Newsletter - Canton Liquidity Evening: Lisbon — Friday, Jan 8, 2027',
+  link: [
+    { rel: 'icon', type: 'image/png', href: '/images/logo.png' }
+  ],
+  meta: [
+    {
+      name: 'description',
+      content: 'Get kick-off alerts, live evening updates, and your 6-digit raffle number for Canton Liquidity Evening: Lisbon at Lunar Strategy.'
+    }
+  ]
 });
 </script>

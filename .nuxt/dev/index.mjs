@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { mkdirSync } from 'node:fs';
 import { parentPort, threadId } from 'node:worker_threads';
 import { defineEventHandler, handleCacheHeaders, splitCookiesString, isEvent, createEvent, fetchWithEvent, getRequestHeader, eventHandler, setHeaders, sendRedirect, proxyRequest, createError, setResponseHeader, send, getResponseStatus, setResponseStatus, setResponseHeaders, getRequestHeaders, setHeader, createApp, createRouter as createRouter$1, toNodeListener, lazyEventHandler, getRouterParam, getQuery as getQuery$1, readBody, getResponseStatusText } from 'file:///Users/icon/ico/lumanewsletter/node_modules/h3/dist/index.mjs';
-import * as nodemailer from 'nodemailer';
+import * as nodemailer from 'file:///Users/icon/ico/lumanewsletter/node_modules/nodemailer/dist/esm/nodemailer.js';
 import { getRequestDependencies, getPreloadLinks, getPrefetchLinks, createRenderer } from 'file:///Users/icon/ico/lumanewsletter/node_modules/vue-bundle-renderer/dist/runtime.mjs';
 import { stringify, uneval } from 'file:///Users/icon/ico/lumanewsletter/node_modules/devalue/index.js';
 import destr from 'file:///Users/icon/ico/lumanewsletter/node_modules/destr/dist/index.mjs';

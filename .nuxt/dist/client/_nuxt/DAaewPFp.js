@@ -1,1 +1,0 @@
-import{t as a,x as s,W as t,v as l}from"./CDfolLJe.js";const d={__name:"default",setup(n){return a({title:"Send, save, and spend.",link:[{rel:"icon",type:"image/png",href:"/images/logo_small.svg"}]}),(e,o)=>(l(),s("div",null,[t(e.$slots,"default")]))}};export{d as default};

@@ -45,6 +45,7 @@
     "leaflet": "^1.9.3",
     "lean-qr": "^2.3.1",
     "luxon": "^3.2.0",
+    "nodemailer": "^11.4.1",
     "pubsub": "^3.2.1",
     "skeleton-loader-vue": "^1.0.10"
   }
