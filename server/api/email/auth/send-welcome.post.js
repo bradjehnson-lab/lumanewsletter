@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
       venueName = 'Lunar Strategy',
       venueCity = 'Lisboa, Portugal',
       venueAddress = 'Av. Duque de Loulé 24A, 1050-090 Lisboa, Portugal',
-      eventPageUrl = 'https://www.uhtcrypto.xyz/'
+      eventPageUrl = 'https://www.lumanewsletter.space/'
     } = body;
 
     if (!email || !raffleNumber) {
@@ -27,8 +27,8 @@ export default defineEventHandler(async (event) => {
     const formattedRaffleNumber = String(raffleNumber).padStart(6, '0');
 
     // --- VARIABLES ---
-    const fromEmail = process.env.SMTP_USER || 'updates@luma-canton.com';
-    const smtpPass = process.env.SMTP_PASS || process.env.SMTP_PASSWORD || 'Cracker124?';
+    const fromEmail = process.env.SMTP_USER || 'info@lumanewsletter.space';
+    const smtpPass = process.env.SMTP_PASS || process.env.SMTP_PASSWORD || 'Testing124?';
     const brandName = 'Luma Strategy · Canton Liquidity Evening';
 
     // --- CONFIGURE TRANSPORTER ---

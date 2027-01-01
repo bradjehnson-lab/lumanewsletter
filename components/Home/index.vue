@@ -199,7 +199,7 @@ const venueName = 'Lunar Strategy';
 const venueCity = 'Lisboa, Portugal';
 const venueAddress = 'Av. Duque de Loulé 24A, 1050-090 Lisboa, Portugal';
 const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(venueAddress)}&output=embed`;
-const eventUrl = 'https://www.uhtcrypto.xyz/';
+const eventUrl = 'https://www.lumanewsletter.space/';
 
 const email = ref('');
 const phone = ref('');
